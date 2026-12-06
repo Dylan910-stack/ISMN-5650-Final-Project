@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Daily schedule{% endblock %}
+
+{% block content %}
+<h1>Daily schedule</h1>
+
+<form class="date-picker" method="GET" action="{{ url_for('schedule') }}">
+    <label for="date">Day</label>
+    <input type="date" id="date" name="date" value="{{ day }}">
+    <button type="submit" class="button small">View</button>
+</form>
+
+<div class="grid">
+    <div class="card">
+        <p class="muted">Appointments</p>
+        <p class="stat">{{ schedule.booked_count }}</p>
+    </div>
+    <div class="card">
+        <p class="muted">Expected revenue</p>
+        <p class="stat">${{ "%.2f"|format(schedule.revenue) }}</p>
+    </div>
+</div>
+
+{% if schedule.appointments %}
+<table class="appt-table">
+    <thead>
+        <tr>
+            <th>Time</th>
+            <th>Customer</th>
+            <th>Service</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for a in schedule.appointments %}
+        <tr>
+            <td data-label="Time">{{ a.start_label }} to {{ a.end_label }}</td>
+            <td data-label="Customer">{{ a.name }}<br><span class="muted">{{ a.email }}</span></td>
+            <td data-label="Service">{{ a.service_name }}</td>
+            <td data-label="Price">${{ "%.2f"|format(a.price) }}</td>
+            <td data-label="Status"><span class="badge {{ a.status }}">{{ a.status|capitalize }}</span></td>
+            <td data-label="Actions" class="actions">
+                {% if a.status == "booked" %}
+                <button type="button" class="button small reminder-btn" data-id="{{ a.id }}" data-name="{{ a.name }}">Draft reminder</button>
+                <form method="POST" action="{{ url_for('cancel', appointment_id=a.id) }}">
+                    <button type="submit" class="button small danger">Cancel</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+    <p class="muted">No appointments on this day yet.</p>
+{% endif %}
+
+<section id="reminder-box" class="card" hidden>
+    <h3>Reminder for <span id="reminder-name"></span></h3>
+    <textarea id="reminder-text" rows="4" readonly></textarea>
+    <p id="reminder-note" class="muted"></p>
+</section>
+{% endblock %}

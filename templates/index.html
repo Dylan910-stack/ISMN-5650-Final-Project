@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <h1>Book your appointment in under a minute</h1>
+    <p>Pick a service, choose an open time, and get a confirmation right away. No phone calls needed.</p>
+    <a class="button" href="{{ url_for('book') }}">Book now</a>
+    <p class="muted">Open Monday to Saturday, 9 AM to 5 PM.</p>
+</section>
+
+<h2>Our services</h2>
+<div class="grid">
+    {% for service in services %}
+    <div class="card">
+        <h3>{{ service.name }}</h3>
+        <p class="muted">{{ service.minutes }} minutes</p>
+        <p class="price">${{ "%.2f"|format(service.price) }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

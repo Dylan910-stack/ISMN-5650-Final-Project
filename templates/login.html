@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Owner login{% endblock %}
+
+{% block content %}
+<h1>Owner login</h1>
+
+{% if error %}
+<div class="error-box"><ul><li>{{ error }}</li></ul></div>
+{% endif %}
+
+<form class="card form" method="POST" action="{{ url_for('login') }}">
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" required>
+    <button type="submit" class="button">Log in</button>
+</form>
+{% endblock %}

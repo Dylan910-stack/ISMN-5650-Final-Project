@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Booking confirmed{% endblock %}
+
+{% block content %}
+<section class="card confirmation">
+    <h1>You are booked, {{ appointment.name }}!</h1>
+    <p class="muted">Your booking number is <strong>{{ appointment.id }}</strong>.</p>
+
+    <dl class="details">
+        <dt>Service</dt>
+        <dd>{{ appointment.service_name }}</dd>
+        <dt>Date</dt>
+        <dd>{{ appointment.date_label }}</dd>
+        <dt>Time</dt>
+        <dd>{{ appointment.start_label }} to {{ appointment.end_label }}</dd>
+        <dt>Price</dt>
+        <dd>${{ "%.2f"|format(appointment.price) }}</dd>
+    </dl>
+
+    <a class="button" href="{{ url_for('book') }}">Book another</a>
+</section>
+{% endblock %}
