@@ -8,12 +8,11 @@ A web app for a small salon or barbershop. Customers pick a service, a date, and
 
 1. Install Python 3.10 or newer.
 2. Install the packages: pip install -r requirements.txt
-3. Create new file named .env and fill in the values below.
+3. Copy .env.example to a new file named .env and fill in the values below.
 4. Run the app: python app.py
 5. Open http://127.0.0.1:5000
 
 ## Environment variables
-
 | Name           | What it is |
 | SECRET_KEY     |  A long random string Flask uses to sign login sessions |
 | OWNER_PASSWORD | The password for the owner pages (/login) |
